@@ -1,0 +1,452 @@
+/* =========================================================
+   MOBILE FIRST
+   ========================================================= */
+/* Partie Description */
+.container-main{
+    background-color: var(--couleur-secondaire);
+    padding-bottom: 200px;
+}
+main{
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 50px 20px 0;
+}
+.information-principale{
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    width: 100%;
+}
+.description{
+    flex: none;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.5;
+}
+.description h3{
+    font-weight: 500;
+    font-size: clamp(20pt, 6vw, 30pt);
+    margin-bottom: 20px;
+    line-height: 1;
+    color: var(--couleur-accent);
+}
+.description p{
+    margin-bottom: 15px;
+}
+/* BOUTON Rejoigne */
+a.bouton-rejoigne{
+    padding: 12px 36px;
+    margin-top: 25px;
+    font-size: 14pt;
+    font-weight: 600;
+    min-width: 180px;
+    border-radius: 50px;
+}
+
+/* Photo Principal */
+.zoom-photo{
+    width: 100%;
+    max-width: 420px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 40% 70% 35% 50%;
+    box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.35);
+}
+.photo-information-principale{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease-in;
+}
+.zoom-photo:hover .photo-information-principale{
+    transform: scale(1.1);
+}
+/* Partie Conditions */
+.Volontariat{
+    background-color: white;
+    border-top-left-radius: 50% 120px;
+    border-top-right-radius: 50% 120px;
+    border-bottom-left-radius: 50% 120px;
+    border-bottom-right-radius: 50% 120px;
+    padding: 150px 16px 150px;
+    margin-top: -140px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 1px 20px 7px rgba(217, 137, 154, 0.897);
+}
+.Volontariat h2{
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(24pt, 8vw, 36pt);
+    color: var(--couleur-accent);
+    margin-bottom: 30px;
+}
+.content{
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    width: 100%;
+    padding: 0;
+}
+.conditions{
+    background-color: var(--couleur-primaire);
+    border-radius: 30px;
+    flex: 1;
+    max-width: 100%;
+    padding: 24px 20px;
+    margin: 0.8rem 0;
+    line-height: 1.5;
+}
+.conditions h4{
+    font-size: 16pt;
+    text-align: center;
+    margin-bottom: 10px;
+}
+.conditions ul{
+    padding-left: 16px;
+}
+.conditions li{
+    margin-bottom: 12px;
+}
+.logo-volontariat{
+    display: none;
+}
+/* Partie Formulaire */
+#formulaire{
+    scroll-margin-top: 100px;
+}
+.Formulaire{
+    background-color: var(--couleur-secondaire);
+    padding: 260px 16px 100px;
+    margin-top: -160px;
+}
+.Formulaire h4{
+    font-size: clamp(24pt, 8vw, 36pt);
+    color: var(--couleur-accent);
+    text-align: center;
+    margin-bottom: 40px;
+}
+/* Questions  */
+.forms{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.forms input[type="text"],
+.forms input[type="email"],
+.forms input[type="tel"],
+.forms input[type="date"]
+{
+    background-color: transparent;
+    border: 3px solid var(--couleur-primaire);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 12pt;
+    font-family: var(--police-texte);
+}
+/* Label qui flote */
+.champ{
+    position: relative;
+}
+.champ input{
+    width: 100%;
+    transition: border-color 0.4s ease;
+}
+
+/* Label = le"placeholder" qui monte */
+.champ label{
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 6px;
+    font-size: 11pt;
+    font-weight: 600;
+    background-color: var(--couleur-secondaire); /* tapa el borde al subir */
+    pointer-events: none;
+    transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+    max-width: calc(100% - 44px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Click et label monte */
+.champ input:focus + label,
+.champ input:not([type="date"]):not(:placeholder-shown) + label,
+.champ input[type="date"]:valid + label{
+    top: 0;
+    font-size: 9pt;
+    color: var(--couleur-accent);
+}
+/* Bordure quand tu fait click */
+.champ input:focus{
+    outline: none;
+    border-color: var(--couleur-accent);
+}
+
+.personnel{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+.Question{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Checkbox disponibilites */
+.Choix{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.jours{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 25px;
+}
+.rgpd{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.Choix input[type="checkbox"]{
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--couleur-primaire);
+    border-radius: 50%;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.Choix input[type="checkbox"]:checked{
+    background-color: var(--couleur-primaire);
+}
+.Choix label{
+    cursor: pointer;
+}
+.rgpd{
+    margin-top: 30px;
+}
+.forms .bouton-rejoigne{
+    align-self: center;
+}
+
+
+/* =========================================================
+   À PARTIR DE 601px : formulaire en 2 colonnes
+   ========================================================= */
+@media (min-width: 601px){
+    .personnel{
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* =========================================================
+   À PARTIR DE 769px : tablette
+   ========================================================= */
+@media (min-width: 768px){
+    
+    /* Partie Description */
+    main{
+        padding: 140px 40px;
+    }
+    .information-principale{
+        flex-direction: row;
+    }
+    .description{
+        flex: 1;
+        max-width: 1200px;
+        padding: 0.2rem;
+        margin: 0.8rem 0;
+    }
+    .description h3{
+        font-size: clamp(24pt, 4.5vw, 36pt);
+        margin-bottom: 30px;
+    }
+    .description p{
+        font-size: 13pt;
+    }
+    a.bouton-rejoigne{
+        padding: 16px 45px;
+        font-size: 18pt;
+        min-width: 220px;
+    }
+    .zoom-photo{
+        width: 45%;
+        max-width: none;
+        flex-shrink: 0;
+        height: 420px;
+    }
+
+    /* Partie Conditions */
+    .Volontariat{
+        padding: 150px 40px 150px;
+    }
+    .Volontariat h2{
+        font-size: clamp(30pt, 6vw, 48pt);
+        margin-bottom: 60px;
+    }
+    .content{
+        padding: 40px 0 0;
+    }
+    .conditions{
+        max-width: 650px;
+        padding: 30px;
+    }
+    .conditions h4{
+        font-size: clamp(20pt, 3vw, 28pt);
+    }
+    .conditions ul{
+        padding-left: 0;
+    }
+    .conditions li{
+        font-size: 13pt;
+        margin-bottom: 14px;
+    }
+    .logo-volontariat{
+        display: block;
+        width: 40%;
+        height: auto;
+        margin-top: 60px;
+        align-self: flex-start;
+    }
+
+    /* Partie Formulaire */
+    #formulaire{
+        scroll-margin-top: 140px;
+    }
+    .Formulaire{
+        padding: 320px 40px 200px;
+    }
+    .Formulaire h4{
+        font-size: clamp(30pt, 6vw, 48pt);
+        margin-bottom: 80px;
+    }
+    .forms,
+    .personnel,
+    .Question{
+        gap: 20px;
+    }
+    .forms input[type="text"],
+    .forms input[type="email"],
+    .forms input[type="tel"],
+    .forms input[type="date"]
+    {
+        padding: 15px 16px;
+        font-size: 14pt;
+    }
+    .champ label{
+        left: 16px;
+        font-size: 14pt;
+    }
+    .champ input:focus + label,
+    .champ input:not([type="date"]):not(:placeholder-shown) + label,
+    .champ input[type="date"]:valid + label{
+        font-size: 11pt;
+    }
+    .Choix p,
+    .Choix label{
+        font-size: 16pt;
+    }
+    .Choix input[type="checkbox"]{
+        flex-shrink: 1;
+    }
+    .rgpd{
+        margin-top: 50px;
+    }
+
+}
+
+/* =========================================================
+   À PARTIR DE  : 
+   ========================================================= */
+@media (min-width: 1024px){
+    main{
+        padding: 140px 120px;
+        gap: 40px;
+    }
+    .information-principale{
+        gap: 40px;
+    }
+    .zoom-photo{
+        width: 600px;
+        flex-shrink: 1;
+        height: 500px;
+    }
+    .description h3{
+        font-size: 42pt;
+        margin-bottom: 50px;
+    }
+    .description p{
+        font-size: 14pt;
+    }
+
+    .Volontariat h2{
+        font-size: 60pt;
+        margin-bottom: 100px;
+    }
+    .content{
+        padding: 60px 0 0;
+        gap: 40px;
+    }
+    .conditions{
+        padding: 40px;
+    }
+    .conditions h4{
+        font-size: clamp(22pt, 2.4vw, 30pt);
+    }
+    .conditions li{
+        font-size: 14pt;
+        margin-bottom: 16px;
+    }
+
+    .Formulaire h4{
+        font-size: 60pt;
+        margin-bottom: 100px;
+    }
+    .champ label{
+        max-width: none;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+}
+
+/* =========================================================
+   À PARTIR DE 1601px :
+   ========================================================= */
+@media (min-width: 1601px){
+    .content{
+        width: auto;
+        padding: 140px 120px;
+    }
+    .conditions{
+        padding: 50px;
+    }
+    .conditions h4{
+        font-size: 35pt;
+    }
+    .conditions li{
+        font-size: 16pt;
+        margin-bottom: 20px;
+    }
+    .logo-volontariat{
+        width: 600px;
+        height: 600px;
+        margin-top: 100px;
+        align-self: auto;
+    }
+}

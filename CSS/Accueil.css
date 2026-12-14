@@ -1,0 +1,470 @@
+
+/* Partie Information */
+main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    padding: 50px 20px 0;
+}
+.description{
+    flex: 1;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.5;
+}
+.description p{
+    margin-bottom: 10px;
+}
+.description h1{
+    color: var(--couleur-accent);
+    font-weight: 500;
+    font-size: clamp(30pt, 10vw, 46pt);
+    line-height: 1.2;
+}
+.container-main{
+    background-color: var(--couleur-secondaire);
+    padding-bottom: 90px;
+}
+.photo-principale{
+    width: 100%;
+    max-width: 420px;
+    height: 380px;
+    object-fit: cover;
+    border-top-left-radius: 90%;
+    border-top-right-radius: 40%;
+    border-bottom-left-radius: 35%;
+    border-bottom-right-radius: 90%;
+    box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.35);
+    margin-top: 0;
+    object-position: center 60%;
+}
+/* BOUTON ADOPTE */
+a.bouton-adopte{
+    padding: 12px 36px;
+    margin-top: 25px;
+    font-size: 14pt;
+    font-weight: 600;
+    min-width: 180px;
+    border-radius: 50px;
+}
+
+/* Succes stories */
+.succes-stories{
+    background-color: white;
+    border-top-left-radius: 50% 60px;
+    border-top-right-radius: 50% 60px;
+    padding: 100px 16px 100px;
+    margin-top: -60px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    box-shadow: 0 -8px 20px -6px rgba(217, 137, 154, 0.897);
+}
+.succes-stories h2{
+    text-align: center;
+    font-weight: 500;
+    font-size: clamp(24pt, 8vw, 36pt);
+    color: var(--couleur-accent);
+    margin-bottom: 40px;
+}
+/* Histoire Principale */
+.histoire-contenu{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    gap: 30px;
+    width: 100%;
+}
+.histoire-contenu > div:last-child{
+    width: 100%;
+}
+/* Animation photo  */
+.zoom-photo{
+    width: 100%;
+    max-width: 420px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 40% 70% 35% 50%;
+    box-shadow: 12px 12px 20px rgba(0, 0, 0, 0.35);
+}
+.photo-histoire-principale{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease-in;
+}
+.zoom-photo:hover .photo-histoire-principale{
+    transform: scale(1.1);
+}
+/*  succes stories */
+.succes-stories h3{
+    font-weight: 500;
+    font-size: 16pt;
+    margin-bottom: 20px;
+}
+.succes-stories p{
+    margin-bottom: 16px;
+}
+/* Cartes Histoires */
+.carrousel{
+    width: 100%;
+    margin: 60px auto 0;
+}
+.liste-histoire{
+    display: flex;
+    gap: 2rem;
+    padding: 20px 6px;
+    scroll-padding-inline: 6px;
+    align-items: flex-start;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    anchor-name: --carrousel;
+    scrollbar-width: none;
+}
+.liste-histoire::-webkit-scrollbar{
+    display: none;
+}
+/* Fleches aux cotes */
+.liste-histoire::scroll-button(right),
+.liste-histoire::scroll-button(left){
+    content: "❯";
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid var(--couleur-accent);
+    background-color: var(--couleur-accent);
+    color: black;
+    font-size: 12pt;
+    cursor: pointer;
+    transition: background-color 0.4s ease;
+
+    position: fixed;
+    position-anchor: --carrousel;
+    position-area: none;
+    margin-inline: 0;
+    z-index: 5;
+}
+
+.liste-histoire::scroll-button(left){
+    content: "❮";
+    left: calc(anchor(left) - 9px);
+    top: anchor(center);
+    translate: 0 -50%;
+}
+
+.liste-histoire::scroll-button(right){
+    right: calc(anchor(right) - 9px);
+    top: anchor(center);
+    translate: 0 -50%;
+}
+
+.liste-histoire::scroll-button(right):hover,
+.liste-histoire::scroll-button(left):hover{
+    background-color: transparent;
+}
+
+.liste-histoire::scroll-button(right):disabled,
+.liste-histoire::scroll-button(left):disabled{
+    opacity: 0.4;
+    cursor: auto;
+}
+.carte-histoire{
+    position: relative;
+    min-width: 0;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.5rem;
+    background-color: var(--couleur-primaire);
+    box-shadow: 0px 0px 10px 2px var(--couleur-secondaire);
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+.carte-histoire h4{
+    text-align: center;
+    margin: 0.6rem 0;
+    font-size: 1.5rem;
+}
+.carte-histoire img{
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center 70%;
+    border-radius: 1.5rem;
+    display: block;
+}
+.carte-histoire .photo-tara{
+    object-position: center 40%;
+}
+.carte-histoire .photo-pilou{
+    object-position: center 25%;
+}
+.carte-histoire .photo-padme{
+    object-position: center 45%;
+}
+/* Boton En savoir plus */
+.details-histoires summary{
+    display: block;
+    list-style: none;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-radius: 1rem;
+    font-weight: 700;
+}
+
+.details-histoires summary::-webkit-details-marker{
+    display: none;
+}
+.details-histoires .fermer{
+    display: none;
+}
+.details-histoires[open] .ouvrir{
+    display: none;
+}
+.details-histoires[open] .fermer{
+    display: inline;
+}
+.carte-histoire:has(.details-histoires[open]) summary{
+    background-color: var(--couleur-secondaire);
+    padding: 0.2rem;
+}
+
+
+
+/* =========================================================
+   À PARTIR DE 601px : 
+   ========================================================= */
+@media (min-width: 601px){
+    .carte-histoire{
+        flex: 0 0 calc((100% - 2rem) / 2);
+    }
+}
+
+/* =========================================================
+   À PARTIR DE 769px : tablette 
+   ========================================================= */
+@media (min-width: 768px){
+
+    /* Partie Information */
+    main{
+        flex-direction: row;
+        gap: 30px;
+        padding: 140px 40px;
+    }
+    .description{
+        max-width: 650px;
+        padding: 0.2rem;
+        margin: 0.8rem 0;
+    }
+    .description p{
+        font-size: 13pt;
+    }
+    .description h1{
+        font-size: clamp(40pt, 7vw, 70pt);
+    }
+    .container-main{
+        padding-bottom: 140px;
+    }
+    .photo-principale{
+        width: 45%;
+        max-width: none;
+        height: 560px;
+        margin-top: 20px;
+    }
+    a.bouton-adopte{
+        padding: 16px 45px;
+        font-size: 18pt;
+        min-width: 220px;
+    }
+
+    /* Succes stories */
+    .succes-stories{
+        border-top-left-radius: 50% 120px;
+        border-top-right-radius: 50% 120px;
+        padding: 150px 30px 160px;
+        margin-top: -140px;
+    }
+    .succes-stories h2{
+        font-size: clamp(30pt, 6vw, 48pt);
+        margin-bottom: 80px;
+    }
+    .histoire-contenu{
+        flex-direction: row;
+        gap: 30px;
+    }
+    .histoire-contenu > div:last-child{
+        width: auto;
+    }
+    .zoom-photo{
+        width: 45%;
+        max-width: none;
+        flex-shrink: 0;
+        height: 420px;
+    }
+    .succes-stories h3{
+        font-size: clamp(16pt, 2.6vw, 24pt);
+        margin-bottom: 30px;
+    }
+    .succes-stories p{
+        margin-bottom: 20px;
+        font-size: 13pt;
+    }
+
+    /* Carrousel */
+    .carrousel{
+        width: 82%;
+        margin-top: 150px;
+    }
+    .liste-histoire{
+        padding: 20px 0;
+        scroll-padding-inline: auto;
+        align-items: normal;
+    }
+    .liste-histoire::scroll-button(right),
+    .liste-histoire::scroll-button(left){
+        width: 50px;
+        height: 50px;
+        font-size: 14pt;
+        position-area: right center;
+        margin-inline: 0.6rem;
+        z-index: auto;
+        left: auto;
+        right: auto;
+        top: auto;
+        translate: none;
+    }
+    .liste-histoire::scroll-button(left){
+        position-area: left center;
+    }
+    .carte-histoire{
+        flex: 0 0 calc((100% - 4rem) / 3);
+    }
+    .carte-histoire img{
+        height: 180px;
+    }
+
+}
+
+/* =========================================================
+   À PARTIR DE 1024px : 
+   ========================================================= */
+@media (min-width: 1024px){
+
+    main{
+        gap: 40px;
+        padding: 140px 120px;
+    }
+    .description p{
+        font-size: 14pt;
+    }
+    .description h1{
+        font-size: 92pt;
+    }
+    .photo-principale{
+        width: 600px;
+        height: 650px;
+    }
+    .succes-stories{
+        padding: 150px 40px 200px;
+    }
+    .succes-stories h2{
+        font-size: 60pt;
+        margin-bottom: 100px;
+    }
+    .histoire-contenu{
+        gap: 40px;
+    }
+    .zoom-photo{
+        width: 600px;
+        flex-shrink: 1;
+        height: 500px;
+    }
+    .succes-stories h3{
+        font-size: 30pt;
+        margin-bottom: 50px;
+    }
+    .succes-stories p{
+        font-size: 14pt;
+    }
+    .carrousel{
+        width: 80%;
+        margin-top: 200px;
+    }
+    .liste-histoire::scroll-button(right),
+    .liste-histoire::scroll-button(left){
+        width: 60px;
+        height: 60px;
+        font-size: 18pt;
+        margin-inline: 1rem;
+    }
+    .carte-histoire img{
+        height: 220px;
+    }
+
+}
+
+/* Carte ouverte  */
+@media (min-width: 796px){
+    .carte-histoire:has(.details-histoires[open]){
+        position: fixed;
+        width: 75%;
+        max-width: 1100px;
+        max-height: 90vh;
+        padding: 2rem;
+        overflow-y: auto;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 100;
+        display: grid;
+        grid-template-columns: 40% 1fr;
+        gap: 1.5rem 1rem;
+        align-items: start;
+    }
+    .carte-histoire:has(.details-histoires[open]) img{
+        grid-column: 1;
+        grid-row: 2 / 4;
+        height: 320px;
+    }
+    .carte-histoire:has(.details-histoires[open]) .details-histoires{
+        grid-column: 2;
+        grid-row: 3;
+    }
+    .carte-histoire:has(.details-histoires[open]) summary{
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+        padding: 0.3rem;
+        background: transparent;
+    }
+        main{
+        padding: 140px clamp(40px, 6vw, 120px);
+    }
+    .description{
+        flex: 1 1 50%;
+        min-width: 0;
+    }
+    .description h1{
+        font-size: clamp(40pt, 7vw, 92pt);
+    }
+    .photo-principale{
+        flex: 1 1 45%;
+        width: auto;
+        max-width: 600px;
+        min-width: 0;
+        height: clamp(450px, 55vw, 650px);
+    }
+    .zoom-photo{
+        flex: 1 1 45%;
+        width: auto;
+        max-width: 600px;
+        min-width: 0;
+        height: clamp(350px, 45vw, 500px);
+    }
+}

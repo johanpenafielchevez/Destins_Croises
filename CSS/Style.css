@@ -1,0 +1,425 @@
+/* ==========================================================================
+   STYLE.CSS : styles communs du projet Destins Croisés
+   Sommaire : 1 Variables · 2 Base · 3 Header/Nav · 4 Footer · 5 Boutons · 6 Media queries
+   Assemblage : Myriam Id Elmahjoub
+   Règle : mobile first, uniquement des min-width
+   ========================================================================== */
+
+/* 1. VARIABLES */
+:root {
+  --couleur-secondaire: #EACDCF;
+  --couleur-primaire: #ffecdc;
+  --couleur-accent: #D9899A;
+  --couleur-texte: #000000;
+  --couleur-blanc:#ffffff;
+
+  --police-titre: "Playfair Display", serif;
+  --police-texte: "Open Sans", sans-serif;
+}
+
+/* 2. BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--couleur-blanc);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+
+  line-height: 1.6;
+  min-height: 100vh;
+  font-size: 12pt;
+}
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--police-titre);
+}
+/* Boîte principale du site */
+.ensemble {
+  background-color:var(--couleur-secondaire);
+  width: 100%;
+  margin: 0 auto; 
+}
+
+/* 3. HEADER ET NAVIGATION */
+header {
+  min-height: 100px;
+  padding: 10px clamp(10px, 4vw, 24px);
+
+  background: var(--couleur-primaire);
+  box-shadow: 0 8px 20px -6px var(--couleur-accent);
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  position: sticky; 
+  top: 0;
+  z-index: 1000;
+}
+
+/* Burger : la checkbox est cachée, le label est cliquable */
+.menu-toggle {
+  display: none;
+}
+
+.menu-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+  padding: 8px;
+
+  cursor: pointer;
+}
+
+.menu-icon::before { content: "\2630"; }                          /* ☰ */
+.menu-toggle:checked + .menu-icon::before { content: "\2715"; }   /* ✕ */
+
+/* Menu mobile : caché, s'ouvre sous le header */
+nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+
+  background: var(--couleur-primaire);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.menu-toggle:checked ~ nav {
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+
+  padding: 20px 0;
+  list-style: none;
+  font-size: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--couleur-texte);
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: var(--couleur-accent);
+}
+
+/* Lien de la page courante (aria-current="page" ou classe bouton-active) */
+nav a[aria-current="page"],
+nav a.bouton-active {
+  color: var(--couleur-accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+#logo {
+  width: clamp(65px, 16vw, 90px);
+  height: clamp(65px, 16vw, 90px);
+  max-width: none;
+  padding: 3px;
+
+  border-radius: 50%;
+  object-fit: contain;
+
+  background: var(--couleur-blanc);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  
+  transition: scale 0.2s ease-out;
+}
+
+#logo:hover {
+  scale: 1.15;
+}
+
+/* 4. FOOTER */
+footer{
+    display: grid;
+    grid-template-columns: 1fr;
+    row-gap: 10px;
+    justify-items: center;
+    align-items: start;
+    text-align: center;
+
+    padding: 20px clamp(20px, 5vw, 80px);
+    min-height: 0;               
+    margin-top: auto;
+
+    position: relative;
+    z-index: 1;
+
+    background-color: var(--couleur-primaire);
+    box-shadow: 0 -8px 20px -6px rgba(217, 137, 154, 0.849);
+    border-radius: 0;
+
+    font-family: var(--police-texte);
+    line-height: normal;
+}
+.footer-img-box{
+  width: 80px;
+  height: 80px;
+
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+}
+
+.footer-img{
+  width: 140px;
+  max-width: none;
+  height: auto;
+}
+
+footer h5{
+    font-size: clamp(1.1rem, 2.4vw, 18pt);
+    margin-bottom: clamp(2px, 2.5vw, 30px);
+}
+
+
+footer p{
+    line-height: 1.5;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font-size: 0.9rem;
+}
+
+
+footer a{
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+
+footer a:hover{
+    color: var(--couleur-accent);
+    text-decoration: underline;
+}
+
+
+/* 5. BOUTONS */
+.bouton-principal {
+  display: inline-block;
+  background-color: var(--couleur-accent);
+  color: var(--couleur-texte);
+  border: 2px solid var(--couleur-accent);
+
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  
+  transition: background-color 0.3s ease;
+}
+
+.bouton-principal:hover {
+  background-color: transparent;
+}
+
+/* TRANSITION ENTRE LES PAGES */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  /* Le header reste en place */
+  header {
+    view-transition-name: header;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: 1s;
+    animation-timing-function: ease;
+  }
+  ::view-transition-old(root) {
+    animation-name: slide-out;
+  }
+  ::view-transition-new(root) {
+    animation-name: slide-in;
+  }
+
+  @keyframes slide-out {
+    to { translate: -100vw; }
+  }
+  @keyframes slide-in {
+    from { translate: 100vw; }
+  }
+}
+/* 6. MEDIA QUERIES */
+
+/* Tablette : 768px et plus */
+@media screen and (min-width: 768px) {
+
+
+  header {
+    padding: 10px 30px;
+  }
+
+  .menu-icon {
+    display: none;
+  }
+
+  /* Menu horizontal (le 2e sélecteur évite un bug si le menu mobile était ouvert) */
+  nav,
+  .menu-toggle:checked ~ nav {
+    display: flex;
+    position: static;
+    flex: 1;
+    
+    background: transparent;
+    box-shadow: none;
+  }
+
+  nav ul {
+    flex-direction: row;
+    justify-content: space-around;
+
+    width: 100%;
+    padding: 0;
+    gap: 30px;
+
+    font-size: 1.3rem;
+  }
+  #logo {
+    position: absolute;
+    left: 50%;
+    top:50%;
+    transform: translate(-50%, -50%); 
+    z-index: 5;
+  }
+/* AJUSTEMENT : Crée l'espace nécessaire pour le logo absolu */
+  nav ul li:nth-child(2) {
+  margin-right: 45px; 
+  }
+
+  nav ul li:nth-child(3) {
+    margin-left: 45px;  
+  }
+
+  footer {
+    grid-template-columns: 150px 1fr auto;
+    height: auto;
+    row-gap: normal;
+    column-gap: 24px;
+
+    padding: 30px 40px;
+    text-align: start;
+    justify-items: normal;
+  }
+
+
+  .footer-img-box {
+    width: 150px;
+    height: 150px;
+  }
+
+
+  .footer-img {
+    width: 375px;
+  }
+
+
+  footer h5 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+  }
+
+
+  footer p {
+    line-height: 2;
+    max-width: 450px;
+    font-size: 1rem;
+  }
+
+
+  footer > div:last-child {
+    margin-right: 40px;
+  }
+}
+
+
+/* Ordinateur : 1024px et plus */
+@media screen and (min-width: 1024px) {
+ .ensemble {
+  width: 90%;
+  border-radius: 20px;
+  box-shadow: 0 0 34px 18px var(--couleur-secondaire);
+}
+
+  /* NOUVEAU : logo et header plus grands */
+  #logo {
+    width: 110px;
+    height: 110px;
+  }
+
+  header {
+    min-height: 120px;
+  }
+
+  footer {
+    column-gap: 40px;
+    padding: 30px 80px;
+
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+  }
+
+
+  footer > div:last-child {
+    margin-right: 150px;
+  }
+}
+
+/* Grand écran : 1440px et plus (À CONFIRMER avec le groupe/ sans bourdure de .ensemble) */
+@media screen and (min-width: 1440px) {
+
+
+  /* NOUVEAU */
+  #logo {
+    width: 130px;
+    height: 130px;
+  }
+
+  header {
+    min-height: 140px;
+  }
+
+
+}
+
+/* ==========================================================================
+   MODE D'EMPLOI (à lire avant d'utiliser ce fichier)
+
+   1. Dans chaque page, charger ce fichier EN PREMIER, puis son CSS de page :
+      <link rel="stylesheet" href="../css/Style.css">
+      <link rel="stylesheet" href="../css/votre-page.css">
+
+   2. Dans VOTRE CSS, supprimer tout ce qui est déjà ici :
+      :root (couleurs), *, body, h1-h5, .ensemble, header, nav, #logo,
+      footer, .footer-img-box, .footer-img, et les media queries de ces éléments.
+
+   3. Dans VOTRE HTML, le <header> et le <footer> doivent contenir TOUS les
+      éléments du modèle : checkbox + label (burger), nav avec les 4 liens,
+      logo (id="logo"), footer avec logo, texte et contact.
+      Changer seulement : les chemins et aria-current="page" sur votre page.
+
+   4. Ne pas modifier ce fichier sans prévenir le groupe.
+      Ce qui est propre à votre page reste dans VOTRE fichier CSS (dans <main>).
+
+   5. Après modification : tester à 400px, 800px, 1100px et 1500px.| les mediaquery son déja inclus tablet, et a partir de  1440 px plus le truc blanc
+   ========================================================================== */

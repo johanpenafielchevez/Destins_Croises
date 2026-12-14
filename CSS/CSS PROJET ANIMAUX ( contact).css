@@ -1,0 +1,175 @@
+
+/* ===== Sections ===== */
+section {
+  padding: 60px 20px;
+}
+
+
+h1 {
+  font-weight: 500;
+  color: var(--couleur-accent);
+  text-align: center;
+  font-size: clamp(24pt, 8vw, 36pt);
+  margin-bottom: 40px;
+}
+
+
+/* BOUTON Rejoigne */
+.bouton-contact{
+    padding: 12px 36px;
+    margin-top: 25px;
+    font-size: 14pt;
+    font-weight: 600;
+    min-width: 180px;
+    border-radius: 50px;
+}
+
+/* ===== Formulaire ===== */
+.forms {
+  width: 100%;
+  max-width: 1100px;
+  margin: 40px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.forms input[type="text"],
+.forms input[type="email"],
+.forms input[type="tel"],
+.forms textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 3px solid var(--couleur-primaire);
+  border-radius: 12px;
+  background: transparent;
+  font-family: var(--police-texte);
+  font-size: 12pt;
+}
+.forms textarea {
+  display: block;
+  resize: vertical;
+}
+.personnel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+.Question {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+/* Label qui flote */
+.champ{
+    position: relative;
+}
+.champ input{
+    transition: border-color 0.4s ease;
+}
+
+/* Label = le"placeholder" qui monte */
+.champ label{
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0 6px;
+    font-size: 11pt;
+    font-weight: 600;
+    
+    background-color: var(--couleur-secondaire); /* tapa el borde al subir */
+    pointer-events: none;
+    transition: top 0.3s ease, font-size 0.3s ease, color 0.3s ease;
+    max-width: calc(100% - 44px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Click et label monte */
+.champ input:focus + label,
+.champ input:not(:placeholder-shown) + label
+{
+    top: 0;
+    font-size: 9pt;
+    color: var(--couleur-accent);
+}
+/* Bordure quand tu fait click */
+.champ input:focus{
+    outline: none;
+    border-color: var(--couleur-accent);
+}
+/* Textarea */
+.champ textarea + label { top: 28px; }
+.champ textarea:focus + label,
+.champ textarea:not(:placeholder-shown) + label {
+  top: 0;
+  font-size: 9pt;
+  color: var(--couleur-accent);
+}
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--couleur-accent);
+}
+
+/* Checkbox RGPD */
+.rgpd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 30px;
+}
+.Choix input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--couleur-primaire);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.Choix input[type="checkbox"]:checked { background-color: var(--couleur-primaire); }
+.Choix label { cursor: pointer; font-size: 12pt; }
+
+/* Bouton Envoyer */
+.forms .bouton-contact { 
+  align-self: center; 
+}
+.cadre-contact {
+  max-width: 600px;
+  margin: 0 auto;
+  background: var(--couleur-primaire);
+  border-radius: 25px;
+  padding: 25px;
+  text-align: center;
+}
+
+/* À partir de 601px */
+@media (min-width: 601px) {
+  .personnel { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 768px) {
+    h1 {
+    font-size: clamp(30pt, 6vw, 48pt);
+    margin-bottom: 80px;
+  }
+  .forms, .personnel, .Question { gap: 20px; }
+  .forms input[type="text"],
+  .forms input[type="email"],
+  .forms input[type="tel"],
+  .forms textarea { padding: 15px 16px; font-size: 14pt; }
+  .champ label { left: 16px; font-size: 14pt; }
+  .champ input:focus + label,
+  .champ input:not(:placeholder-shown) + label,
+  .champ textarea:focus + label,
+  .champ textarea:not(:placeholder-shown) + label { font-size: 11pt; }
+  .champ textarea + label { top: 32px; }
+  .Choix label { font-size: 16pt; }
+  .rgpd { margin-top: 50px; }
+  .forms .bouton-contact { padding: 16px 45px; font-size: 18pt; min-width: 220px; }
+}
+@media (min-width: 1024px) {
+  h1 {
+    font-size: 5.5rem;
+    margin-bottom: 10px;
+  }
+}

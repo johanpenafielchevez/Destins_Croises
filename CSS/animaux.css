@@ -1,0 +1,487 @@
+
+/* ====== SECTION IMAGE Hero ===== */
+
+.hero-animaux {
+    
+    display: grid;
+    grid-template-columns:  1fr;
+    gap: 2rem;
+    align-items: center;
+
+    width: 90%;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+
+.hero-text {
+    margin: auto 0;
+}
+.hero-text h1{
+    font-size: 1.8rem;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    color: var(--couleur-accent);
+
+    max-width: 520px;
+
+}
+.hero-text p{
+    max-width: 520px;
+    margin-bottom: 2rem;
+}
+
+.hero-text a {
+    padding: 1rem;
+    border-radius: 1rem;
+}
+
+
+#red {
+    max-width: 100%;
+    height: 260px;
+    margin: 0;
+    border-radius: 50% 50% 1rem 1rem;
+
+}
+
+#image-animaux {
+    max-width: 100%;
+    height: 260px;
+
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 0;
+
+    border-radius: 50% 50% 1rem 1rem;
+    box-shadow: 0px 0px 10px 2px var(--couleur-secondaire);
+}
+
+/* ====== SECTION FILTRES ====== */
+.filtres {
+    display: grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap: 0.5rem;
+
+    width: 90%;
+    margin: 0 auto;
+    padding: 1rem;
+
+
+    background-color:var(--couleur-secondaire);
+    border-radius: 1rem;
+
+} 
+
+.filtre {
+    min-width: 0;
+    padding: 0.8rem 0.5rem 0.5rem 0.5rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+
+    border-radius: 1rem;
+    background-color:var(--couleur-primaire);
+    box-shadow: 0px 0px 12px 1px var(--couleur-primaire);
+}
+
+.filtre label {
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.filtre select {
+    appearance: none;
+    width: 100%;
+    padding: 0.3rem 0.5rem ;
+
+    background-color: var(--couleur-blanc);
+    border: 1px solid var(--couleur-secondaire);
+    border-radius: 0.5rem;
+    color: var(--couleur-texte);
+
+    font-family: var(--police-texte);
+    font-size: 0.9rem;
+
+    cursor: pointer;
+}
+ 
+/* ===== SECTION LISTE ANIMAUX ===== */
+.animaux {
+    padding: 1rem 0;
+    margin-bottom: 30px;
+    
+}
+
+.intro-animaux {
+    width: 90%;
+    margin: 1.5rem auto 1rem;
+}
+
+.intro-animaux h2 {
+    margin: 0 0 0.5rem;
+    font-size: 1.7rem;
+}
+
+.liste-animaux {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: start;
+    
+    width: 90%;
+    margin: 0 auto;
+
+    
+}
+
+.carte-animal {
+    position: relative;
+    min-width: 0;
+    padding: 1rem ;
+  
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 1.5rem;
+    background-color:var(--couleur-primaire);
+    border: 1px solid var(--couleur-primaire);
+    box-shadow: 0px 0px 10px 2px var(--couleur-secondaire);
+}
+
+.carte-animal h3 {
+    text-align: center;
+    margin: 0.6rem 0;
+    font-size: 1.5rem ;
+}
+
+.carte-animal img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: 80% 20% ;
+    border-radius: 1.5rem;
+    display: block;
+}
+
+.infos-animal {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1rem ;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    margin-bottom: 1rem;
+}
+
+.description {
+    padding: 0.2rem;
+    margin: 0.8rem 0;
+    
+}
+
+.carte-animal a {
+    display: block;
+    width: 100%;
+    margin-top: auto;
+
+    padding: 1rem;
+
+    font-weight: 700;
+    border-radius: 1rem;
+    
+}
+
+.details-animals {
+
+    margin-top: auto;
+}
+
+.details-animals summary {
+    display: block;
+    list-style: none;
+    padding: 1rem;
+    border-radius: 1rem;
+    font-weight: 700;
+}
+
+
+.details-animals summary::-webkit-details-marker {
+    display: none;
+}
+
+.details-animals .fermer {
+    display: none;
+}
+
+
+.details-animals[open] .ouvrir {
+    display: none;
+} 
+
+ .details-animals[open] .fermer {
+    display: inline;
+} 
+
+.details-animals[open] {
+    margin-top: 1rem;
+}
+.details-animals[open] summary {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+
+.carte-animal:has(.details-animals[open]) summary {
+    background-color: var(--couleur-secondaire);
+    padding: 0.2rem;
+
+}
+
+/* ==== trier par race ==== */
+ main:has(#espece option[value="chien"]:checked) .carte-animal:not(.chien) {
+    display: none;
+ }
+
+ main:has(#espece option[value="chat"]:checked) .carte-animal:not(.chat) {
+    display: none;
+ }
+ main:has(#espece option[value="lapin"]:checked) .carte-animal:not(.lapin) {
+    display: none;
+ }
+ main:has(#espece option[value="perruche"]:checked) .carte-animal:not(.perruche) {
+    display: none;
+ }
+
+ /* === trier par refuges === */
+  main:has(#refuges option[value="srpa-veeweyde"]:checked) .carte-animal:not(.srpa-veeweyde) {
+      display: none;
+  }
+  main:has(#refuges option[value="croix-bleu"]:checked) .carte-animal:not(.croix-bleu) {
+      display: none;
+  }
+  main:has(#refuges option[value="help-animals"]:checked) .carte-animal:not(.help-animals) {
+      display: none;
+  }
+  main:has(#refuges option[value="sans-collier"]:checked) .carte-animal:not(.sans-collier) {
+      display: none;
+  }
+  main:has(#refuges option[value="srpa-liege"]:checked) .carte-animal:not(.srpa-liege) {
+      display: none;
+  }
+
+  /* =====trier par tailles==== */
+  main:has(#taille option[value="petit"]:checked) .carte-animal:not(.petit) {
+      display: none;
+  }
+  main:has(#taille option[value="moyen"]:checked) .carte-animal:not(.moyen) {
+      display: none;
+  }
+  main:has(#taille option[value="grand"]:checked) .carte-animal:not(.grand) {
+      display: none;
+  }
+
+  /* ====trier par sexe==== */
+  main:has(#sexe option[value="male"]:checked) .carte-animal:not(.male) {
+      display: none;
+  }
+  main:has(#sexe option[value="femelle"]:checked) .carte-animal:not(.femelle) {
+      display: none;
+  }
+
+  /* ====trier par age==== */
+
+  main:has(#age option[value="1-an"]:checked) .carte-animal:not(.mois-1) {
+      display: none;
+  }
+  main:has(#age option[value="1-3"]:checked) .carte-animal:not(.ans-1-3) {
+      display: none;
+  }
+  main:has(#age option[value="3-5"]:checked) .carte-animal:not(.ans-3-5) {
+      display: none;
+  }
+  main:has(#age option[value="5-plus"]:checked) .carte-animal:not(.plus-5) {
+      display: none;
+  }
+  main:has(#age option[value="inconnu"]:checked) .carte-animal:not(.inconnu) {
+      display: none;
+  }
+
+  /* ===trier par seul-inseparable */
+  main:has(#inseparable option[value="ensemble"]:checked) .carte-animal:not(.inseparable) {
+      display: none;
+  }
+  main:has(#inseparable option[value="individuelle"]:checked) .carte-animal:not(.seul) {
+      display: none;
+  }
+
+
+/* ==== RESPONSIVE ==== */
+
+@media (min-width: 551px) {
+
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    #image-animaux,
+    #red {
+        height: 350px;
+    }
+
+    .carte-animal img {
+        height: 280px;
+    } 
+}
+
+
+@media (min-width:751px) {
+    .hero-animaux {
+        grid-template-columns: 40% 1fr;
+        gap: 1rem;
+    }
+
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    #image-animaux,
+    #red {
+        width: auto;
+        max-width: 100%;
+        height: 400px;
+        margin-top: 1rem;
+        margin-left: auto;
+    }
+
+    .filtres  {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .animaux{
+        padding: 1rem;
+    }
+
+    .liste-animaux {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .carte-animal {
+        min-height: 550px;
+    }
+    
+    .carte-animal img {
+        height: 220px;
+    }
+
+    .details-animals[open] {
+        margin-top: auto;
+    }
+
+    .details-animals[open] summary {
+        margin-bottom: 0;
+    }
+}
+
+
+
+/* ==== OUVERTURE CARTE ANIMAL ==== */
+@media (min-width: 900px){
+    body:has(.details-animals[open])::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+    
+            width: 100%;
+            height: 100vh;
+    
+            background: rgba(0, 0, 0, 0.5);
+    
+            z-index: 50;
+        }
+
+    .carte-animal:has(.details-animals[open]) {
+        position: fixed;
+
+        width: 75%;
+        max-width: 1100px;
+        min-height: 0;
+        max-height: 90vh;
+        height: auto;
+        
+
+        padding: 2rem;
+
+        overflow-y: auto;
+        top: 55%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        
+
+        display: grid;
+        grid-template-columns: 40% 1fr;
+        grid-template-rows: min-content min-content min-content;
+        gap: 1rem;
+        row-gap: 0.5rem;
+        align-items: start;
+
+        z-index: 1001;
+    }
+
+    .carte-animal:has(.details-animals[open]) h3 {
+        grid-column: 1 / -1;
+        grid-row: 1;
+
+        text-align: center;
+        margin: 0;
+    }
+
+    .carte-animal:has(.details-animals[open]) img {
+        grid-column: 1;
+        grid-row: 2 / 4;
+
+        width: 100%;
+        height: 320px;
+
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .carte-animal:has(.details-animals[open]) .infos-animal {
+        grid-column: 2;
+        grid-row: 2;
+
+    }
+
+    .carte-animal:has(.details-animals[open]) .details-animals {
+        grid-column: 2;
+        grid-row: 3;
+        margin-top: 0;
+    }
+
+    .carte-animal:has(.details-animals[open]) summary {
+        position: absolute;
+        top: 1.5rem;
+        right: 1.5rem;
+
+        width: auto;
+        padding: 0.3rem;
+
+        background: transparent;
+
+    }
+
+}
+
+@media (min-width:1024px) {
+
+    .liste-animaux {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+

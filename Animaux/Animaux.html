@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      rel="stylesheet"
+    />
+     <link rel="stylesheet" href="../CSS/Style.css"> 
+     <link rel="stylesheet" href="../CSS/animaux.css" /> 
+    <title>Animaux - Destins Croisés</title>
+    <link rel="icon" href="../Photos/Avecbackground.png">
+  </head>
+
+  <body>
+    <div class="ensemble">
+      <!-- === Bar navigation====  -->
+      <header>
+        <input type="checkbox" id="menu-toggle" class="menu-toggle">
+        <label for="menu-toggle" class="menu-icon" aria-label="Menu"></label>
+          <nav>
+            <ul>
+              <li><a href="../Refuges/Refuge.html" class="bouton">Refuges</a></li>
+              <li>
+                <a href="Animaux.html" class="bouton" aria-current="page"
+                  >Animaux</a
+                >
+              </li>
+              <li>
+                <a href="../index.html"
+               ><img src="../Photos/sansbackground.png" id="logo" alt="Accueil"
+                /></a>
+              </li>
+              <li>
+                <a href="../Volontariat/Volontariat.html" class="bouton"
+                  >Volontariat</a
+                >
+              </li>
+              <li><a href="../Contact/Contact.html" class="bouton">Contact</a></li>
+            </ul>
+          </nav>
+      </header>
+
+      <main class="main-container">
+        <!--======= SECTION IMAGE ========  -->
+        <section class="hero-animaux">
+          <div class="hero-text">
+            <h1>Une rencontre, une nouvelle histoire.</h1>
+            <p>
+              Découvrez les animaux qui attendent une famille. Derrière chaque
+              regard se cache une histoire à partager. Chacun d'eux mérite une
+              seconde chance, un foyer chaleureux et une famille prête à lui
+              offrir de l'amour. Et si leur nouvelle histoire commençait avec
+              vous ?
+            </p>
+            <a href="#liste-animaux" class="bouton-principal">Découvrir les animaux</a>
+          </div>
+          <a
+            id="red"
+            href="#liste-animaux"
+            aria-label="Voir les animaux à adopter"
+          >
+            <img
+              id="image-animaux"
+              src="../Photos/Photos animaux/pexels-helen1-16395151.jpeg"
+              alt="Chien et chat"
+            />
+          </a>
+        </section>
+
+        <!-- ====== SECTION FILTRES =========-->
+        <section>
+          <div class="filtres">
+            <div class="filtre">
+              <label for="espece">Espèce</label>
+              <select name="espece" id="espece">
+                <option value="all">Tous les animaux</option>
+                <option value="chien">Chiens</option>
+                <option value="chat">Chats</option>
+                <option value="lapin">Lapins</option>
+                <option value="perruche">Perruches</option>
+              </select>
+            </div>
+            <div class="filtre">
+              <label for="refuges">Refuge</label>
+              <select name="refuge" id="refuges">
+                <option value="all">Tous les refuges</option>
+                <option value="croix-bleu">La Croix Bleu</option>
+                <option value="srpa-veeweyde">SRPA Veeweyde</option>
+                <option value="help-animals">Help Animals</option>
+                <option value="sans-collier">Sans Collier</option>
+                <option value="srpa-liege">SRPA Liège</option>
+              </select>
+            </div>
+            <div class="filtre">
+              <label for="age">Âge</label>
+              <select name="age" id="age">
+                <option value="all">Tous les âges</option>
+                <option value="1-an">Moins de 1 an</option>
+                <option value="1-3">1 à 3 ans</option>
+                <option value="3-5">3 à 5 ans</option>
+                <option value="5-plus">Plus de 5 ans</option>
+                <option value="inconnu">Inconnu</option>
+              </select>
+            </div>
+            <div class="filtre">
+              <label for="taille">Taille</label>
+              <select name="taille" id="taille">
+                <option value="all">Toutes les tailles</option>
+                <option value="petit">Petit</option>
+                <option value="moyen">Moyen</option>
+                <option value="grand">Grand</option>
+              </select>
+            </div>
+            <div class="filtre">
+              <label for="sexe">Sexe</label>
+              <select name="sexe" id="sexe">
+                <option value="all">Tous les animaux</option>
+                <option value="femelle">Femelle</option>
+                <option value="male">Mâle</option>
+              </select>
+            </div>
+            <div class="filtre">
+              <label for="inseparable">Inséparables</label>
+              <select name="inseparable" id="inseparable">
+                <option value="all">Tous les animaux</option>
+                <option value="ensemble">À adopter ensemble</option>
+                <option value="individuelle">
+                  Adoption individuelle possible
+                </option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!--===== SECTION LISTE ANIMAUX =======  -->
+        <section class="animaux" id="liste-animaux">
+          <div class="intro-animaux">
+            <h2>Rencontrez nos animaux</h2>
+            <p>
+              Parcourez les profils des animaux accueillis dans nos refuges
+              partenaires.
+            </p>
+          </div>
+
+          <div class="liste-animaux">
+            <article
+              class="carte-animal chien srpa-veeweyde grand ans-1-3 seul male"
+            >
+              <img
+                src="../Photos/Photos animaux/veeweyde/keno.jpg"
+                alt="Koda, un berger malinois à adopter"
+                loading="lazy"
+              />
+              <h3>Koda</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Berger malinois</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle</dd>
+                <dt>Naissance :</dt>
+                <dd>2025</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge:</dt>
+                <dd>SRPA Veeweyde</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+                <p class="description">
+                  Koda est un jeune berger malinois plein d'énergie et de
+                  potentiel. Affectueux lorsqu'il est détendu, il a encore
+                  besoin d'apprendre à gérer ses émotions. Il recherche une
+                  famille expérimentée, patiente et prête à l'accompagner dans
+                  son éducation.
+                </p>
+                <a
+                class="bouton-principal"
+                  href="https://www.veeweyde.be/adoption/koda/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Découvrir
+                </a>
+              </details>
+            </article>
+            <article
+              class="carte-animal chien srpa-veeweyde moyen ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/Photos animaux/veeweyde/Whisky-4-600x600.jpg"
+                alt="Whisky, un retriever de la Nouvelle-Écosse"
+                loading="lazy"
+              />
+              <h3>Uisky</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Retriever de la Nouvelle-Écosse</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle</dd>
+                <dt>Naissance :</dt>
+                <dd>2021</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Veeweyde</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Uisky est un chien sensible qui a besoin de temps pour
+                  accorder sa confiance. Affectueux avec les personnes qu'il
+                  connaît, il recherche une famille patiente, capable de
+                  l'accompagner dans sa socialisation et de lui offrir un
+                  environnement rassurant.
+                </p>
+                <a
+                class="bouton-principal"
+                  href="https://www.veeweyde.be/adoption/whisky/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien srpa-veeweyde grand ans-1-3 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/veeweyde/Jesse-6-600x600.jpg"
+                alt="Jesse, un chien croisé dogue argentin"
+                loading="lazy"
+              />
+              <h3>Jesse</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Dogue argentin croisé</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle entier</dd>
+                <dt>Naissance :</dt>
+                <dd>2025</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Veeweyde</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Jesse est un jeune chien sociable, joueur et plein d'énergie.
+                  Très affectueux avec les humains, il recherche une famille
+                  expérimentée, capable de lui offrir un cadre éducatif cohérent
+                  et de l'accompagner dans la gestion de ses émotions.
+                </p>
+                <a
+                class="bouton-principal"
+                  href="https://www.veeweyde.be/adoption/jesse/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien srpa-veeweyde moyen ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/veeweyde/kenai.jpg"
+                alt="Kenai, un chien de race Akita Inu"
+                loading="lazy"
+              />
+              <h3>Kenai</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Akita Inu</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2023</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Veeweyde</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Kenaï est un chien indépendant et sensible qui apprécie les
+                  caresses lorsqu'il se sent en confiance. Il recherche une
+                  famille patiente et expérimentée, capable de respecter son
+                  besoin d'autonomie et de l'accompagner progressivement dans la
+                  gestion de la solitude.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.veeweyde.be/adoption/kenai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat srpa-veeweyde petit plus-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/veeweyde/Lemon.jpg"
+                alt="Lemon, un chat Bengal"
+                loading="lazy"
+              />
+              <h3>Lemon</h3>
+              <dl class="infos-animal chat">
+                <dt>Race :</dt>
+                <dd>Bengal</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2014</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Veeweyde</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Lemon est un chat Bengal de 12 ans qui recherche un foyer
+                  calme et attentionné pour profiter d'une retraite paisible. En
+                  raison de problèmes digestifs chroniques, il a besoin d'une
+                  alimentation spécifique, d'un suivi vétérinaire régulier et
+                  d'un environnement adapté exclusivement à l'intérieur.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.veeweyde.be/adoption/lemon/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien croix-bleu grand ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/croix bleu/Milo.jpg"
+                alt="Milo, un chien croisé chien d'ours de Carélie"
+                loading="lazy"
+              />
+              <h3>Milo</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Croisé chien d'Ours de Carélie</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2021</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>175 €</dd>
+                <dt>Refuge :</dt>
+                <dd>Croix Bleue - Forest</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Milo est un chien de 5 ans, joyeux et très affectueux, qui
+                  adore les câlins et les promenades. Curieux et énergique, il
+                  recherche une famille expérimentée, sans chats ni enfants,
+                  capable de poursuivre son éducation et de lui offrir un jardin
+                  bien clôturé.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.croixbleue.be/animaux/milo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien help-animals grand ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/oreo.jpg"
+                alt="Oreo, un Labradoodle"
+                loading="lazy"
+              />
+              <h3>Oreo</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Labradoodle</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2022</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Oreo est un magnifique Labradoodle au caractère affirmé, mais
+                  aussi très affectueux lorsqu'il se sent en confiance. Propre
+                  et capable de rester seul, il recherche une famille
+                  expérimentée, patiente et compréhensive, sans enfants ni
+                  autres animaux. Il a besoin d'un cadre rassurant et d'un
+                  jardin pour s'épanouir pleinement.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29509.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien help-animals grand ans-1-3 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/simba.jpg"
+                alt="Simba, un berger allemand"
+                loading="lazy"
+              />
+              <h3>Simba</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Berger allemand</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2025</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Simba est un jeune Berger allemand très affectueux, câlin et
+                  attaché aux humains. Sociable avec les autres chiens, il adore
+                  jouer et partager des moments de complicité. Propre et capable
+                  de rester seul, il recherche une famille attentionnée, sans
+                  jeunes enfants ni chats, disposant d'un jardin. Grand et
+                  puissant, il a besoin de personnes capables de l'accompagner
+                  avec douceur et de lui offrir un cadre adapté.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29634.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal lapin help-animals petit ans-1-3 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/gerard.jpg"
+                alt="Gérard, un lapin nain"
+                loading="lazy"
+              />
+              <h3>Gérard</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Lapin nain</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2024</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Gérard est un adorable lapin nain, gentil, joueur et très
+                  câlin. Il apprécie les caresses, mais préfère garder ses
+                  pattes au sol plutôt que d'être porté. Propre et habitué à sa
+                  litière, il recherche un foyer calme où il sera le seul lapin.
+                  Il s'entend avec les chats et les enfants calmes, mais craint
+                  les grands chiens. Il peut profiter de l'extérieur en été, à
+                  condition de vivre à l'intérieur pendant l'hiver.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29675.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat help-animals petit ans-1-3 seul femelle"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/capucine.jpg"
+                alt="Capucine, une chatte européenne"
+                loading="lazy"
+              />
+              <h3>Capucine</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Chat européen</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle stérilisée</dd>
+                <dt>Naissance :</dt>
+                <dd>2024</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Capucine est une jeune chatte européenne discrète, sensible et
+                  craintive, qui a besoin de douceur et de patience pour
+                  accorder sa confiance. Calme, propre et indépendante, elle
+                  supporte bien la solitude. Elle recherche une famille
+                  attentionnée, sans jeunes enfants, capable de lui offrir un
+                  environnement paisible et rassurant où elle pourra s'épanouir
+                  à son rythme.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29267.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat help-animals moyen ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/ciboulete.jpg"
+                alt="Ciboulet, un chat européen"
+                loading="lazy"
+              />
+              <h3>Ciboulet</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Européen</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2023</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Ciboulet est un chat calme et discret, porteur du FIV, qui
+                  apprend progressivement à faire confiance aux humains. Encore
+                  craintif, il a besoin d'une famille douce et patiente, sans
+                  enfants ni autres chats. Il recherche un appartement calme où
+                  il pourra évoluer à son rythme, sans être brusqué. Propre et
+                  indépendant, il supporte bien la solitude et pourrait devenir
+                  un compagnon très attachant.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~28684.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal lapin help-animals petit mois-1 inseparable femelle"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/jera.jpg"
+                alt="Jera, une lapine croisée Géant des Flandres"
+                loading="lazy"
+              />
+              <h3>Jera</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Croisée Géant des Flandres</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle stérilisée</dd>
+                <dt>Naissance :</dt>
+                <dd>2026</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Jera est une jeune lapine croisée Géant des Flandres qui
+                  recherche une famille capable de lui offrir un environnement
+                  adapté. Elle doit impérativement vivre avec au moins un autre
+                  lapin et disposer d'un accès à l'intérieur comme à
+                  l'extérieur. Son adoption se fait uniquement sur rendez-vous.
+                  En Wallonie, un permis de détention d'un animal est
+                  nécessaire.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29070.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat help-animals petit plus-5 seul femelle"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/caline.jpg"
+                alt="Caline, une chatte européenne"
+                loading="lazy"
+              />
+              <h3>Caline</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Européen</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle stérilisée</dd>
+                <dt>Naissance :</dt>
+                <dd>2020</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Caline est une chatte douce mais encore méfiante, qui a connu
+                  la vie errante. Elle a besoin de temps et de patience pour
+                  apprendre à faire confiance aux humains. Propre, indépendante
+                  et sociable avec les autres chats, elle recherche un foyer
+                  calme avec un jardin sécurisé, indispensable à son bien-être.
+                  Une famille compréhensive, qui respectera son rythme, lui
+                  permettra de s'épanouir progressivement.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29611.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien help-animals moyen ans-1-3 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/gucci.jpg"
+                alt="Gucci, un Bully américain"
+                loading="lazy"
+              />
+              <h3>Gucci</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Bully Américain</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle castré</dd>
+                <dt>Naissance :</dt>
+                <dd>2024</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Gucci est un Bully Américain affectueux, joueur et très
+                  attaché aux humains. Il adore les câlins, les jeux de ballon
+                  et les promenades en pleine nature. Sociable avec les autres
+                  chiens, il apprécie leur compagnie. Il recherche une famille
+                  sans enfants, disposant d'un jardin et prête à lui offrir de
+                  l'attention, de l'affection et de belles aventures en
+                  extérieur.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~28176.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal perruche help-animals petit inconnu inseparable femelle"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/lupita.jpg"
+                alt="Lupita, une perruche inséparable"
+                loading="lazy"
+              />
+              <h3>Lupita</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Perruche inséparable</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle</dd>
+                <dt>Naissance :</dt>
+                <dd>Inconnue</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Lupita est une perruche inséparable qui recherche un foyer
+                  adapté à ses besoins. Elle doit vivre avec au moins une autre
+                  perruche et disposer d'une volière spacieuse, intérieure ou
+                  extérieure, d'au moins 3 m de long, 2 m de haut et 1,5 m de
+                  large. Une volière extérieure devra être correctement protégée
+                  de l'humidité, du vent et du froid, été comme hiver.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~29129.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal perruche help-animals petit inconnu inseparable male"
+            >
+              <img
+                src="../Photos/photos animaux/help animals/vermicelle.jpg"
+                alt="Vermicelle, une perruche ondulée"
+                loading="lazy"
+              />
+              <h3>Vermicelle</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Perruche ondulée</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle</dd>
+                <dt>Naissance :</dt>
+                <dd>Inconnue</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Help Animals</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Vermicelle est une perruche ondulée qui recherche un foyer
+                  adapté à ses besoins. Il doit vivre avec au moins une autre
+                  perruche et disposer d'une volière spacieuse, intérieure ou
+                  extérieure, d'au moins 3 m de long, 2 m de haut et 1,5 m de
+                  large. Une volière extérieure devra être protégée de
+                  l'humidité, du vent et du froid tout au long de l'année.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://helpanimals.be/adopter-un-animal/animaux-a-adopter/~28151.htm?lng=fr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien srpa-liege grand plus-5 seul femelle"
+            >
+              <img
+                src="../Photos/photos animaux/srpa liege/luna.jpg"
+                alt="Luna, une chienne croisée berger"
+                loading="lazy"
+              />
+              <h3>Luna</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Croisée Berger</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle</dd>
+                <dt>Naissance :</dt>
+                <dd>2018 (environ)</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Liège</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Luna est une adorable chienne croisée Berger de 8 ans qui
+                  recherche une seconde chance après un passé difficile. Douce,
+                  affectueuse et agréable, elle apprécie la présence humaine et
+                  les promenades. Malgré les mauvaises conditions dans
+                  lesquelles elle a vécu, elle apprend progressivement à faire
+                  confiance. Elle recherche une famille patiente et
+                  bienveillante qui lui offrira enfin la stabilité, l'attention
+                  et l'affection qu'elle mérite.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.srpa.net/fiche-animal/?refa=600040909"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat srpa-liege grand ans-3-5 seul male"
+            >
+              <img
+                src="../Photos/photos animaux/srpa liege/PJo-pDNp-170c5100d374a657b4b30d51e1f7bb70.jpeg"
+                alt="Grisou, un chat européen au pelage gris et blanc"
+                loading="lazy"
+              />
+              <h3>Grisou</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Européen</dd>
+                <dt>Sexe :</dt>
+                <dd>Mâle</dd>
+                <dt>Naissance :</dt>
+                <dd>2022 (environ)</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>SRPA Liège</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Grisou est un joli chat européen de 4 ans et 7 mois qui attend
+                  une famille pour commencer une nouvelle vie. Avec son
+                  magnifique pelage gris et blanc et son regard expressif, il ne
+                  passe pas inaperçu. Il recherche un foyer accueillant où il
+                  pourra recevoir l'attention et les soins dont il a besoin. Son
+                  caractère et ses habitudes restent à découvrir auprès du
+                  refuge.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.srpa.net/fiche-animal/?refa=600044033"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chat sans-collier moyen ans-1-3 seul femelle"
+            >
+              <img
+                src="../Photos/photos animaux/sans collier/mamanchat.jpeg"
+                alt="Mamanchat, une chatte européenne au pelage tigré"
+                loading="lazy"
+              />
+              <h3>Mamanchat</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Européenne Brown tabby</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle</dd>
+                <dt>Naissance :</dt>
+                <dd>16/06/2024</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Sans Collier</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Mamanchat est une chatte européenne au pelage tigré qui a vécu
+                  plusieurs mois dans la rue avant d'être recueillie avec ses
+                  chatons. Très craintive, elle recherche une famille patiente
+                  et douce qui lui laissera le temps de prendre confiance. Elle
+                  s'entend bien avec les autres chats et leur présence peut la
+                  rassurer. Habituée à vivre dehors, elle aura besoin d'un accès
+                  à l'extérieur pour s'épanouir pleinement.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.sanscollier.be/chat/mamanchat/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+            <article
+              class="carte-animal chien sans-collier moyen plus-5 seul femelle"
+            >
+              <img
+                src="../Photos/photos animaux/sans collier/tala.jpg"
+                alt="Tala, une chienne croisée Shar Pei et Shiba Inu"
+                loading="lazy"
+              />
+              <h3>Tala</h3>
+              <dl class="infos-animal">
+                <dt>Race :</dt>
+                <dd>Shar Pei x Shiba Inu</dd>
+                <dt>Sexe :</dt>
+                <dd>Femelle</dd>
+                <dt>Naissance :</dt>
+                <dd>31/01/2014</dd>
+                <dt>Frais d'adoption :</dt>
+                <dd>À demander au refuge</dd>
+                <dt>Refuge :</dt>
+                <dd>Sans Collier</dd>
+              </dl>
+              <details class="details-animals">
+                <summary class="bouton-principal">
+                  <span class="ouvrir">En savoir plus</span>
+                  <span class="fermer">Fermer &times;</span>
+                </summary>
+
+                <p class="description">
+                  Tala est une chienne croisée Shar Pei et Shiba Inu de 12 ans,
+                  arrivée au refuge après une saisie. Elle a vécu dans des
+                  conditions difficiles, avec cinq autres chiens, et connaît
+                  encore peu la vie de famille. Elle a besoin d'un foyer patient
+                  et bienveillant qui lui permettra de découvrir progressivement
+                  les promenades et le monde extérieur. Son adoption est
+                  particulièrement urgente en raison de son âge et de son passé.
+                </p>
+                <a
+                  class="bouton-principal"
+                  href="https://www.sanscollier.be/chien/tala/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Découvrir</a
+                >
+              </details>
+            </article>
+          </div>
+        </section>
+      </main>
+      <!-- === Section Footer ==== -->
+ <footer>
+        <div class="footer-img-box">
+            <img src="../Photos/Avecbackground.png" alt="" class="footer-img">
+        </div>
+        <div>
+            <h5>Destins Croisés</h5>
+            <p>Page web dedié à unifier refuges sur bruxelles pour  vous aider à trouver votre âme soeur plus facilement.</p>
+        </div>
+        <div>
+            <h5>Contactez-nous:</h5>
+            <p>
+             Mail : <a href="mailto:info@destins.be">info@destins.be</a><br>
+             Téléphone : <a href="tel:+3227771790">02 777 17 90</a>
+             </p>
+        </div>
+    </footer>
+    </div>
+  </body>
+</html>
